@@ -2,5 +2,6 @@ package com.example.tracker.model;
 
 public enum TaskStatus {
     INACTIVE,
-    ACTIVE
+    ACTIVE,
+    COMPLETE
 }

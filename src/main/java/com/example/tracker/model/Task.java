@@ -40,6 +40,9 @@ public class Task {
     private TaskStatus status = TaskStatus.INACTIVE;
 
     public void toggleStatus() {
+        if (status == TaskStatus.COMPLETE) {
+            throw new IllegalStateException("Cannot toggle a completed task.");
+        }
         this.status = (this.status == TaskStatus.ACTIVE)
                 ? TaskStatus.INACTIVE
                 : TaskStatus.ACTIVE;
@@ -57,5 +60,13 @@ public class Task {
         if (dueDate != null) {
             this.dueDate = dueDate;
         }
+    }
+
+    public void complete() {
+        this.status = TaskStatus.COMPLETE;
+    }
+
+    public void reopen() {
+        this.status = TaskStatus.ACTIVE;
     }
 }

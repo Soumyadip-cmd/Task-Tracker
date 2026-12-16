@@ -57,4 +57,13 @@ public class TaskService {
         task.toggleStatus();
         return taskRepository.save(task);
     }
+
+    @Transactional
+    public Task completeTask(Long id) {
+        Task task = taskRepository.findById(id)
+                        .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+
+        task.complete();
+        return taskRepository.save(task);
+    }
 }
