@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.tracker.dto.CreateTaskRequest;
 import com.example.tracker.dto.UpdateTaskRequest;
+import com.example.tracker.exception.TaskNotFoundException;
 import com.example.tracker.model.Task;
 import com.example.tracker.model.TaskStatus;
 import com.example.tracker.repository.TaskRepository;
@@ -35,7 +36,7 @@ public class TaskService {
     @Transactional
     public Task updateTask(Long id, UpdateTaskRequest request) {
         Task task = taskRepository.findById(id)
-                        .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+                        .orElseThrow(() -> new TaskNotFoundException(id));
 
         task.updateDetails(request.title(), request.description(), request.dueDate());
         return taskRepository.save(task);
@@ -44,7 +45,7 @@ public class TaskService {
     @Transactional
     public void deleteTask(Long id) {
         Task task = taskRepository.findById(id)
-                        .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+                        .orElseThrow(() -> new TaskNotFoundException(id));
         
         taskRepository.delete(task);
     }
@@ -52,7 +53,7 @@ public class TaskService {
     @Transactional
     public Task toggleTask(Long id) {
         Task task = taskRepository.findById(id)
-                        .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+                        .orElseThrow(() -> new TaskNotFoundException(id));
 
         task.toggleStatus();
         return taskRepository.save(task);
@@ -61,7 +62,7 @@ public class TaskService {
     @Transactional
     public Task completeTask(Long id) {
         Task task = taskRepository.findById(id)
-                        .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+                        .orElseThrow(() -> new TaskNotFoundException(id));
 
         task.complete();
         return taskRepository.save(task);
@@ -70,7 +71,7 @@ public class TaskService {
     @Transactional
     public Task reopenTask(Long id) {
         Task task = taskRepository.findById(id)
-                        .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+                        .orElseThrow(() -> new TaskNotFoundException(id));
 
         task.reopen();
         return taskRepository.save(task);
